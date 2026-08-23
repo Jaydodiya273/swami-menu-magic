@@ -8,9 +8,13 @@
  */
 
 export const hotel = {
-  name: "Swami Madras Hotel",
-  tagline: "Authentic South Indian Kitchen & Stay in Shirdi",
+  name: "Hotel Swami Madras",
+  shortName: "Swami Madras",
+  established: 1940,
+  tagline: "Shirdi's oldest Madras kitchen — serving pilgrims since 1940",
   city: "Shirdi, Maharashtra",
+  trust: "Shri Sai Bhagavathi Pratishthan, Shirdi",
+  trustUrl: "https://www.saibhagvati.org",
 
   // --- CONTACT (replace the placeholders with real details) ---
   phone: "+91 00000 00000", // shown on the website
@@ -18,24 +22,23 @@ export const hotel = {
   whatsapp: "910000000000", // country code + number, digits only
   email: "info@example.com", // placeholder
 
-  // --- ADDRESS (placeholder — replace with the real address) ---
+  // --- ADDRESS ---
   addressLines: [
-    "Swami Madras Hotel",
-    "[Street / Landmark placeholder]",
-    "Shirdi, Taluka Rahata, Dist. Ahmednagar",
-    "Maharashtra 423109, India",
+    "Hotel Swami Madras",
+    "Pimpalwadi Road",
+    "Shirdi – 423109",
+    "Maharashtra, India",
   ],
 
   // --- OPENING HOURS ---
   hours: [
     { label: "Restaurant", value: "6:00 AM – 11:00 PM (daily)" },
-    { label: "Reception", value: "Open 24 hours" },
-    { label: "Check-in / Check-out", value: "12:00 PM / 10:00 AM" },
+    { label: "Breakfast", value: "6:00 AM – 11:30 AM" },
+    { label: "Lunch & Dinner", value: "11:30 AM – 11:00 PM" },
   ],
 
   // --- GOOGLE MAPS ---
-  // Replace the query with your exact address or Plus Code.
-  mapQuery: "Swami Madras Hotel, Shirdi, Maharashtra",
+  mapQuery: "Hotel Swami Madras, Pimpalwadi Road, Shirdi 423109",
 } as const;
 
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
@@ -52,25 +55,32 @@ export function whatsappUrl(message: string) {
   return `https://wa.me/${hotel.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-/** Short intro paragraphs — editable placeholder copy. */
+/** Short intro paragraphs — editable copy. */
 export const hotelIntro =
-  "Swami Madras Hotel welcomes pilgrims and travellers to Shirdi with freshly prepared South Indian vegetarian food and simple, comfortable rooms. [Editable placeholder — add your own introduction here.]";
+  "Since 1940, Hotel Swami Madras has been feeding Shirdi. Three generations at the same Pimpalwadi Road address, the same copper-bottomed vessels, the same stone-ground batter rested overnight — and a pure vegetarian kitchen that has never served anything but food made fresh that morning. Pilgrims call it the oldest Madras kitchen in town; we simply call it home.";
+
+export const heritageStats = [
+  { value: "1940", label: "Serving Shirdi since" },
+  { value: "85+", label: "Years at Pimpalwadi Road" },
+  { value: "260+", label: "Dishes on the menu" },
+  { value: "2,500", label: "Fed daily through Annadhan" },
+];
 
 export const highlights = [
   {
-    title: "Pure Vegetarian Kitchen",
-    text: "South Indian favourites prepared fresh through the day. [Editable placeholder]",
+    title: "The Oldest Madras Kitchen in Shirdi",
+    text: "Opened in 1940 and run by the same family ever since — the recipes have not changed, and neither has the address.",
   },
   {
-    title: "Comfortable Rooms",
-    text: "Clean, well-kept rooms for families and pilgrims. [Editable placeholder]",
+    title: "Stone-Ground, Never Rushed",
+    text: "Dosa and idli batter ground and rested overnight, chutneys pounded fresh each morning, filter coffee decoction brewed the old way.",
   },
   {
-    title: "Close to Sai Baba Temple",
-    text: "Convenient for darshan and early morning visits. [Editable placeholder]",
+    title: "Pure Vegetarian, Always",
+    text: "Not a single non-vegetarian dish has ever left this kitchen. Satvik, temple-friendly food for every pilgrim.",
   },
   {
-    title: "Warm Hospitality",
-    text: "Friendly service and 24-hour reception assistance. [Editable placeholder]",
+    title: "Annadhan Seva",
+    text: "Through Shri Sai Bhagavathi Pratishthan we serve annadhan to around 2,500 people on an average day.",
   },
 ];
