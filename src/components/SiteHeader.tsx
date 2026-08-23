@@ -8,7 +8,6 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/menu", label: "Menu" },
-  { to: "/rooms", label: "Rooms" },
   { to: "/gallery", label: "Gallery" },
   { to: "/location", label: "Location" },
   { to: "/contact", label: "Contact" },
@@ -18,14 +17,14 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-gold/25 bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link to="/" className="flex flex-col leading-tight" onClick={() => setOpen(false)}>
           <span className="font-display text-lg tracking-wide text-primary sm:text-xl">
             {hotel.name}
           </span>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            {hotel.city}
+          <span className="text-[11px] uppercase tracking-[0.22em] text-gold">
+            Shirdi · Est. {hotel.established}
           </span>
         </Link>
 
