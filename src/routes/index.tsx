@@ -1,69 +1,83 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, UtensilsCrossed, BedDouble } from "lucide-react";
+import { Phone, UtensilsCrossed, MapPin } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import thali from "@/assets/food-thali.jpg";
 import { Button } from "@/components/ui/button";
-import { hotel, hotelIntro, highlights, telUrl } from "@/data/hotel";
+import {
+  hotel,
+  hotelIntro,
+  highlights,
+  heritageStats,
+  telUrl,
+} from "@/data/hotel";
+import { menuItems, signatureDishIds, imageFor, formatPrice } from "@/data/menu";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Swami Madras Hotel, Shirdi — South Indian Food & Rooms" },
+      { title: "Hotel Swami Madras, Shirdi — Since 1940, Pure Veg South Indian" },
       {
         name: "description",
         content:
-          "Pure vegetarian South Indian restaurant and comfortable rooms in Shirdi. View our digital menu, rooms and contact details.",
+          "Shirdi's oldest Madras kitchen, serving pure vegetarian South Indian food on Pimpalwadi Road since 1940. Browse 260+ dishes on our digital menu.",
       },
-      { property: "og:title", content: "Swami Madras Hotel, Shirdi" },
+      { property: "og:title", content: "Hotel Swami Madras, Shirdi — Since 1940" },
       {
         property: "og:description",
         content:
-          "Pure vegetarian South Indian restaurant and comfortable rooms in Shirdi.",
+          "Pure vegetarian South Indian kitchen in Shirdi, serving pilgrims since 1940.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
 });
 
 function Home() {
+  const signatures = signatureDishIds
+    .map((id) => menuItems.find((m) => m.id === id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
   return (
     <div>
       {/* HERO */}
-      <section className="relative">
+      <section className="relative overflow-hidden">
         <img
           src={heroImg}
-          alt="Restaurant dining area (placeholder image)"
+          alt="Hotel Swami Madras dining hall in Shirdi"
           width={1920}
           height={1280}
-          className="h-[70vh] min-h-[420px] w-full object-cover"
+          className="ken-burns h-[86vh] min-h-[520px] w-full object-cover"
         />
-        <div className="absolute inset-0 bg-foreground/55" />
+        <div className="absolute inset-0 hero-veil" />
         <div className="absolute inset-0 flex items-center">
           <div className="fade-up mx-auto w-full max-w-6xl px-4 text-background">
-            <p className="text-xs uppercase tracking-[0.35em] text-gold">
-              {hotel.city}
-            </p>
-            <h1 className="mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
-              {hotel.name}
+            <span className="est-seal">Est. {hotel.established}</span>
+            <h1 className="mt-5 max-w-3xl font-display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">
+              <span className="gold-text">Shirdi's oldest</span>
+              <br />
+              Madras kitchen.
             </h1>
-            <div className="gold-rule my-4" />
+            <div className="gold-rule my-5 w-24" />
             <p className="max-w-xl text-base text-background/90 sm:text-lg">
-              {hotel.tagline}
+              Eighty-five years on Pimpalwadi Road. Stone-ground batter, copper
+              vessels, pure vegetarian — the way it has been since 1940.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/menu">
-                  <UtensilsCrossed className="size-4" /> View Menu
+                  <UtensilsCrossed className="size-4" /> View the Menu
                 </Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <Link to="/rooms">
-                  <BedDouble className="size-4" /> View Rooms
+                <Link to="/location">
+                  <MapPin className="size-4" /> Find Us
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <a href={telUrl}>
-                  <Phone className="size-4" /> Contact
+                  <Phone className="size-4" /> Call
                 </a>
               </Button>
             </div>
@@ -71,20 +85,37 @@ function Home() {
         </div>
       </section>
 
+      {/* HERITAGE STRIP */}
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 lg:grid-cols-4">
+          {heritageStats.map((s) => (
+            <div key={s.label} className="text-center">
+              <p className="font-display text-3xl text-gold sm:text-4xl">{s.value}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.18em] text-primary-foreground/75">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* INTRO */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-3xl text-primary">A warm welcome in Shirdi</h2>
+            <p className="text-xs uppercase tracking-[0.3em] text-gold">Our story</p>
+            <h2 className="mt-2 font-display text-3xl text-primary sm:text-4xl">
+              Three generations, one address
+            </h2>
             <div className="gold-rule my-4" />
             <p className="text-muted-foreground">{hotelIntro}</p>
             <Button asChild variant="outline" className="mt-6">
-              <Link to="/about">Read more about us</Link>
+              <Link to="/about">Read our story</Link>
             </Button>
           </div>
           <img
             src={thali}
-            alt="South Indian meals thali (placeholder image)"
+            alt="South Indian thali served at Hotel Swami Madras"
             loading="lazy"
             width={900}
             height={700}
@@ -93,19 +124,63 @@ function Home() {
         </div>
       </section>
 
-      {/* HIGHLIGHTS */}
+      {/* SIGNATURE DISHES */}
       <section className="bg-secondary/50 py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-3xl text-primary">Hotel Highlights</h2>
+          <p className="text-center text-xs uppercase tracking-[0.3em] text-gold">
+            What Shirdi orders
+          </p>
+          <h2 className="mt-2 text-center font-display text-3xl text-primary sm:text-4xl">
+            Signature Dishes
+          </h2>
           <div className="gold-rule mx-auto my-4" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {highlights.map((h) => (
-              <div key={h.title} className="surface-card rounded-xl p-6">
-                <h3 className="text-lg text-primary">{h.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{h.text}</p>
-              </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {signatures.map((dish) => (
+              <Link
+                key={dish.id}
+                to="/menu"
+                className="surface-card group overflow-hidden rounded-2xl"
+              >
+                <img
+                  src={imageFor(dish)}
+                  alt={dish.name}
+                  loading="lazy"
+                  width={720}
+                  height={540}
+                  className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="flex items-center justify-between gap-3 p-4">
+                  <h3 className="font-display text-lg text-primary">{dish.name}</h3>
+                  <span className="font-display text-lg text-gold">
+                    {formatPrice(dish.price)}
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Button asChild size="lg">
+              <Link to="/menu">
+                <UtensilsCrossed className="size-4" /> All 260+ dishes
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* HIGHLIGHTS */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-center font-display text-3xl text-primary sm:text-4xl">
+          Why pilgrims keep coming back
+        </h2>
+        <div className="gold-rule mx-auto my-4" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((h) => (
+            <div key={h.title} className="surface-card rounded-xl p-6">
+              <h3 className="font-display text-lg text-primary">{h.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{h.text}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>
