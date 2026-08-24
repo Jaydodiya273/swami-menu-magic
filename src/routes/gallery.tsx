@@ -6,23 +6,23 @@ import { Lightbox } from "@/components/Lightbox";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery — Swami Madras Hotel, Shirdi" },
+      { title: "Gallery — Hotel Swami Madras, Shirdi" },
       {
         name: "description",
         content:
-          "Photo gallery of Swami Madras Hotel, Shirdi: restaurant, reception, rooms and South Indian food.",
+          "Photo gallery of Hotel Swami Madras, Shirdi: restaurant, reception and South Indian food.",
       },
-      { property: "og:title", content: "Gallery — Swami Madras Hotel" },
+      { property: "og:title", content: "Gallery — Hotel Swami Madras" },
       {
         property: "og:description",
-        content: "Restaurant, reception, rooms and food photos.",
+        content: "Restaurant, reception and food photos.",
       },
     ],
   }),
   component: GalleryPage,
 });
 
-const groups = ["All", "Restaurant", "Food", "Rooms", "Reception"] as const;
+const groups = ["All", "Restaurant", "Food", "Reception"] as const;
 
 function GalleryPage() {
   const [group, setGroup] = useState<(typeof groups)[number]>("All");

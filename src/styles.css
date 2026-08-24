@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Swami Madras Hotel — design system
+ * Hotel Swami Madras — design system
  * Palette: deep brown, warm cream, subtle gold, dark green accent.
  * All colours are semantic tokens. Never hardcode colours in components.
  */
@@ -163,5 +163,57 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* ---------- Heritage / cinematic utilities ---------- */
+
+@utility hero-veil {
+  background:
+    radial-gradient(
+      120% 80% at 20% 30%,
+      oklch(0.2 0.03 45 / 35%) 0%,
+      oklch(0.16 0.03 40 / 78%) 100%
+    );
+}
+
+@utility gold-text {
+  background: linear-gradient(
+    100deg,
+    oklch(0.86 0.09 88) 0%,
+    oklch(0.72 0.105 80) 45%,
+    oklch(0.93 0.06 92) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility est-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  background: oklch(0.2 0.03 45 / 35%);
+  backdrop-filter: blur(2px);
+}
+
+@utility ken-burns {
+  animation: ken-burns 22s ease-out both;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
   }
 }

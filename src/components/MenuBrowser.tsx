@@ -250,7 +250,7 @@ export function MenuBrowser() {
               )}
 
               <p className="text-xs text-muted-foreground">
-                Photograph shown is a placeholder image.
+                Photograph is representative of the dish.
               </p>
             </>
           )}
