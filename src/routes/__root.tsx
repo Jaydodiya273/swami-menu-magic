@@ -135,8 +135,10 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <StickyContactBar />
       </div>
     </QueryClientProvider>
   );
 }
+
 
