@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { hotel } from "@/data/hotel";
+import { menuItems } from "@/data/menu";
+
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
