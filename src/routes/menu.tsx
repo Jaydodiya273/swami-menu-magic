@@ -5,18 +5,20 @@ import { hotel } from "@/data/hotel";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Digital Menu — Swami Madras Hotel, Shirdi" },
+      { title: "Digital Menu — Hotel Swami Madras, Shirdi (260+ Dishes)" },
       {
         name: "description",
         content:
-          "Browse the full pure-vegetarian South Indian menu at Swami Madras Hotel, Shirdi. Search dishes, filter by category and view prices.",
+          "Browse the full pure-vegetarian menu at Hotel Swami Madras, Shirdi — 260+ South Indian, Punjabi, tandoor and Chinese dishes with photos and prices.",
       },
-      { property: "og:title", content: "Digital Menu — Swami Madras Hotel" },
+      { property: "og:title", content: "Digital Menu — Hotel Swami Madras" },
       {
         property: "og:description",
         content:
-          "Search and browse our South Indian dishes, categories and prices.",
+          "Search and browse 260+ pure vegetarian dishes, categories and prices.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MenuPage,
@@ -26,16 +28,18 @@ function MenuPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          {hotel.name}
+        <p className="text-xs uppercase tracking-[0.3em] text-gold">
+          {hotel.name} · Since {hotel.established}
         </p>
-        <h1 className="mt-2 text-3xl text-primary sm:text-4xl">Our Menu</h1>
+        <h1 className="mt-2 font-display text-3xl text-primary sm:text-4xl">
+          Our Menu
+        </h1>
         <div className="gold-rule mx-auto my-3" />
         <p className="text-sm text-muted-foreground">
-          Pure vegetarian kitchen · Prices in ₹, inclusive of taxes unless
-          stated otherwise
+          Pure vegetarian kitchen · {menuItems.length} dishes · Prices in ₹
         </p>
       </div>
+
 
       <div className="mt-6">
         <MenuBrowser />
