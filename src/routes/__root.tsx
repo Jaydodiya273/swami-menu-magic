@@ -79,12 +79,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Swami Madras Hotel — South Indian Restaurant & Stay, Shirdi" },
+      { title: "Hotel Swami Madras, Shirdi — Pure Veg South Indian Since 1940" },
       {
         name: "description",
         content:
-          "Swami Madras Hotel in Shirdi: pure vegetarian South Indian food and comfortable rooms. Browse the digital menu, rooms and contact details.",
+          "Hotel Swami Madras, Shirdi's oldest Madras kitchen on Pimpalwadi Road since 1940. Pure vegetarian South Indian food and a 260+ dish digital menu.",
       },
+
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
