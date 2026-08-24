@@ -2,10 +2,11 @@
  * DISH PHOTOS
  * -----------
  * `dishImages` maps a dish `id` (from src/data/menu.ts) to its own photo.
- * Every dish on the menu has a unique photo here.
+ * Generated dish photos live in src/data/dish-images.generated.json.
  *
- * To change a photo: replace the URL for that dish id.
- * If a dish id is missing, the category photo below is used instead.
+ * To change a photo: add or replace the URL for that dish id in
+ * dish-images.generated.json (or add an entry to `manualDishImages` below).
+ * If a dish id has no photo yet, the category photo below is used.
  */
 import dosa from "@/assets/food-dosa.jpg";
 import idli from "@/assets/food-idli.jpg";
@@ -13,18 +14,33 @@ import thali from "@/assets/food-thali.jpg";
 import coffee from "@/assets/food-coffee.jpg";
 import generated from "./dish-images.generated.json";
 
-export const dishImages: Record<string, string> = generated as Record<
-  string,
-  string
->;
+/** Add your own overrides here — these win over the generated photos. */
+export const manualDishImages: Record<string, string> = {};
+
+export const dishImages: Record<string, string> = {
+  ...(generated as Record<string, string>),
+  ...manualDishImages,
+};
 
 export const categoryFallbackImages: Record<string, string> = {
   "South Indian": idli,
   Dosa: dosa,
   Uttappa: dosa,
-  Thali: thali,
+  Pantry: idli,
+  Snacks: idli,
+  "Salad & Raita": thali,
   "Hot Drinks": coffee,
   "Cold Drinks": coffee,
+  Thali: thali,
+  Breads: thali,
+  Dal: thali,
+  Punjabi: thali,
+  Paneer: thali,
+  Soup: coffee,
+  "Special Vegetables": thali,
+  Chinese: thali,
+  "Chinese Starters": idli,
+  "Rice & Biryani": thali,
 };
 
 export const defaultDishImage = thali;
