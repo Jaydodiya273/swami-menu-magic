@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Swami Madras Hotel — design system
+ * Hotel Swami Madras — design system
  * Palette: deep brown, warm cream, subtle gold, dark green accent.
  * All colours are semantic tokens. Never hardcode colours in components.
  */

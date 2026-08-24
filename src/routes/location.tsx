@@ -6,16 +6,16 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/location")({
   head: () => ({
     meta: [
-      { title: "Location & Directions — Swami Madras Hotel, Shirdi" },
+      { title: "Location & Directions — Hotel Swami Madras, Shirdi" },
       {
         name: "description",
         content:
-          "Find Swami Madras Hotel in Shirdi, Maharashtra. View the map and get driving directions.",
+          "Find Hotel Swami Madras in Shirdi, Maharashtra. View the map and get driving directions.",
       },
-      { property: "og:title", content: "Location — Swami Madras Hotel, Shirdi" },
+      { property: "og:title", content: "Location — Hotel Swami Madras, Shirdi" },
       {
         property: "og:description",
-        content: "Map and directions to Swami Madras Hotel in Shirdi.",
+        content: "Map and directions to Hotel Swami Madras in Shirdi.",
       },
     ],
   }),

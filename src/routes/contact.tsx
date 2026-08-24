@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Swami Madras Hotel, Shirdi" },
+      { title: "Contact — Hotel Swami Madras, Shirdi" },
       {
         name: "description",
         content:
-          "Contact Swami Madras Hotel, Shirdi by phone, WhatsApp or email. Address and opening hours.",
+          "Contact Hotel Swami Madras, Shirdi by phone, WhatsApp or email. Address and opening hours.",
       },
-      { property: "og:title", content: "Contact Swami Madras Hotel, Shirdi" },
+      { property: "og:title", content: "Contact Hotel Swami Madras, Shirdi" },
       {
         property: "og:description",
         content: "Phone, WhatsApp, email, address and opening hours.",
