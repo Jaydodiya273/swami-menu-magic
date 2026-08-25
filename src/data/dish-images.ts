@@ -2,12 +2,15 @@
  * DISH PHOTOS
  * -----------
  * `dishImages` maps a dish `id` (from src/data/menu.ts) to its own photo.
- * Generated dish photos live in src/data/dish-images.generated.json.
+ * These are REAL food photographs (Creative Commons / public domain, sourced
+ * via Openverse and Wikimedia Commons), one unique photo per dish.
+ * They live in src/data/dish-images.generated.json.
  *
  * To change a photo: add or replace the URL for that dish id in
  * dish-images.generated.json (or add an entry to `manualDishImages` below).
  * If a dish id has no photo yet, the category photo below is used.
  */
+
 import dosa from "@/assets/food-dosa.jpg";
 import idli from "@/assets/food-idli.jpg";
 import thali from "@/assets/food-thali.jpg";
