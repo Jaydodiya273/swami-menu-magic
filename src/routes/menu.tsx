@@ -40,11 +40,6 @@ function MenuPage() {
         <p className="text-sm text-muted-foreground">
           Pure vegetarian kitchen · {menuItems.length} dishes · Prices in ₹
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Dish photographs are Creative Commons / public-domain images from
-          Openverse and Wikimedia Commons, shown for reference.
-        </p>
-
       </div>
 
 
