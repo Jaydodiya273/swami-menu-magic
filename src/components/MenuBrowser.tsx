@@ -226,14 +226,15 @@ export function MenuBrowser() {
       )}
 
       {grouped.map(([cat, items]) => (
-        <section key={cat} className="mt-8">
-          <h2 className="text-xl text-primary">{cat}</h2>
-          <div className="gold-rule mt-2 mb-4" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section key={cat} className="mt-6 sm:mt-8">
+          <h2 className="text-lg text-primary sm:text-xl">{cat}</h2>
+          <div className="gold-rule mt-2 mb-3 sm:mb-4" />
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {items.map((item) => (
               <article
                 key={item.id}
-                className="surface-card flex gap-3 overflow-hidden rounded-xl p-3 sm:flex-col sm:p-0"
+                onClick={() => setSelected(item)}
+                className="surface-card flex cursor-pointer items-center gap-3 overflow-hidden rounded-xl p-2 sm:flex-col sm:items-stretch sm:p-0"
               >
                 <img
                   src={imageFor(item)}
@@ -241,38 +242,47 @@ export function MenuBrowser() {
                   loading="lazy"
                   width={900}
                   height={700}
-                  className="size-24 shrink-0 rounded-lg object-cover sm:h-40 sm:w-full sm:rounded-none"
+                  className="size-16 shrink-0 rounded-lg object-cover sm:h-40 sm:w-full sm:rounded-none"
                 />
                 <div className="flex min-w-0 flex-1 flex-col sm:p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base leading-snug">{item.name}</h3>
+                    <h3 className="min-w-0 text-sm leading-snug sm:text-base">
+                      {item.name}
+                    </h3>
                     {item.veg && (
                       <span
                         title="Vegetarian"
                         aria-label="Vegetarian"
-                        className="mt-1 inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-veg"
+                        className="mt-0.5 inline-flex size-3.5 shrink-0 items-center justify-center rounded-sm border border-veg"
                       >
-                        <span className="size-2 rounded-full bg-veg" />
+                        <span className="size-1.5 rounded-full bg-veg" />
                       </span>
                     )}
                   </div>
                   {item.subcategory && (
-                    <p className="text-xs text-muted-foreground">{item.subcategory}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {item.subcategory}
+                    </p>
                   )}
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <span className="font-display text-lg text-primary">
+                  <div className="mt-1 flex items-center justify-between gap-2 sm:mt-auto sm:pt-3">
+                    <span className="font-display text-base text-primary sm:text-lg">
                       {formatPrice(item.price)}
                     </span>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setSelected(item)}
+                      className="hidden sm:inline-flex"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelected(item);
+                      }}
                     >
                       View Details
                     </Button>
                   </div>
                 </div>
               </article>
+
             ))}
           </div>
         </section>
