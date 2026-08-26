@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, Leaf, X } from "lucide-react";
+import { Search, Leaf, X, ChevronDown } from "lucide-react";
 import {
   menuItems,
   getCategories,
@@ -48,6 +48,7 @@ export function MenuBrowser() {
   const [category, setCategory] = useState<string>("All");
   const [subcategory, setSubcategory] = useState<string>("All");
   const [selected, setSelected] = useState<MenuItem | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const categories = useMemo(() => getCategories(menuItems), []);
   const subcategories = useMemo(
@@ -104,7 +105,78 @@ export function MenuBrowser() {
           )}
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        {/* Mobile: compact collapsible category picker */}
+        <div className="mt-2 sm:hidden">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            className="flex w-full items-center justify-between rounded-full border border-border bg-card px-4 py-2.5 text-sm"
+            aria-expanded={filtersOpen}
+          >
+            <span className="truncate">
+              <span className="text-muted-foreground">Category · </span>
+              {category}
+              {subcategory !== "All" ? ` · ${subcategory}` : ""}
+            </span>
+            <ChevronDown
+              className={
+                "size-4 shrink-0 transition-transform " +
+                (filtersOpen ? "rotate-180" : "")
+              }
+            />
+          </button>
+
+          {filtersOpen && (
+            <div className="mt-2 max-h-[45vh] overflow-y-auto rounded-2xl border border-border bg-card p-2">
+              <div className="grid grid-cols-2 gap-1.5">
+                {["All", ...categories].map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      setCategory(c);
+                      setSubcategory("All");
+                      setFiltersOpen(false);
+                    }}
+                    className={
+                      "truncate rounded-lg px-3 py-2 text-left text-sm transition-colors " +
+                      (category === c
+                        ? "bg-primary text-primary-foreground"
+                        : "text-foreground/80 hover:bg-accent")
+                    }
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+              {subcategories.length > 0 && (
+                <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-border/60 pt-2">
+                  {["All", ...subcategories].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => {
+                        setSubcategory(s);
+                        setFiltersOpen(false);
+                      }}
+                      className={
+                        "truncate rounded-lg px-3 py-2 text-left text-sm transition-colors " +
+                        (subcategory === s
+                          ? "bg-secondary text-secondary-foreground"
+                          : "text-muted-foreground hover:bg-accent")
+                      }
+                    >
+                      {s === "All" ? `All ${category}` : s}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Desktop / tablet: full chip grid */}
+        <div className="mt-3 hidden flex-wrap gap-2 sm:flex">
           <Chip
             active={category === "All"}
             onClick={() => {
@@ -129,7 +201,7 @@ export function MenuBrowser() {
         </div>
 
         {subcategories.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-2 border-t border-border/60 pt-2">
+          <div className="mt-2 hidden flex-wrap gap-2 border-t border-border/60 pt-2 sm:flex">
             <Chip active={subcategory === "All"} onClick={() => setSubcategory("All")}>
               All {category}
             </Chip>
@@ -142,6 +214,7 @@ export function MenuBrowser() {
         )}
       </div>
 
+
       <p className="mt-4 text-sm text-muted-foreground">
         {results.length} {results.length === 1 ? "dish" : "dishes"}
       </p>
@@ -153,14 +226,15 @@ export function MenuBrowser() {
       )}
 
       {grouped.map(([cat, items]) => (
-        <section key={cat} className="mt-8">
-          <h2 className="text-xl text-primary">{cat}</h2>
-          <div className="gold-rule mt-2 mb-4" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section key={cat} className="mt-6 sm:mt-8">
+          <h2 className="text-lg text-primary sm:text-xl">{cat}</h2>
+          <div className="gold-rule mt-2 mb-3 sm:mb-4" />
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {items.map((item) => (
               <article
                 key={item.id}
-                className="surface-card flex gap-3 overflow-hidden rounded-xl p-3 sm:flex-col sm:p-0"
+                onClick={() => setSelected(item)}
+                className="surface-card flex cursor-pointer items-center gap-3 overflow-hidden rounded-xl p-2 sm:flex-col sm:items-stretch sm:p-0"
               >
                 <img
                   src={imageFor(item)}
@@ -168,38 +242,47 @@ export function MenuBrowser() {
                   loading="lazy"
                   width={900}
                   height={700}
-                  className="size-24 shrink-0 rounded-lg object-cover sm:h-40 sm:w-full sm:rounded-none"
+                  className="size-16 shrink-0 rounded-lg object-cover sm:h-40 sm:w-full sm:rounded-none"
                 />
                 <div className="flex min-w-0 flex-1 flex-col sm:p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base leading-snug">{item.name}</h3>
+                    <h3 className="min-w-0 text-sm leading-snug sm:text-base">
+                      {item.name}
+                    </h3>
                     {item.veg && (
                       <span
                         title="Vegetarian"
                         aria-label="Vegetarian"
-                        className="mt-1 inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-veg"
+                        className="mt-0.5 inline-flex size-3.5 shrink-0 items-center justify-center rounded-sm border border-veg"
                       >
-                        <span className="size-2 rounded-full bg-veg" />
+                        <span className="size-1.5 rounded-full bg-veg" />
                       </span>
                     )}
                   </div>
                   {item.subcategory && (
-                    <p className="text-xs text-muted-foreground">{item.subcategory}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {item.subcategory}
+                    </p>
                   )}
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <span className="font-display text-lg text-primary">
+                  <div className="mt-1 flex items-center justify-between gap-2 sm:mt-auto sm:pt-3">
+                    <span className="font-display text-base text-primary sm:text-lg">
                       {formatPrice(item.price)}
                     </span>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setSelected(item)}
+                      className="hidden sm:inline-flex"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelected(item);
+                      }}
                     >
                       View Details
                     </Button>
                   </div>
                 </div>
               </article>
+
             ))}
           </div>
         </section>
