@@ -104,7 +104,7 @@ export function MenuBrowser() {
           )}
         </div>
 
-        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
+        <div className="mt-3 flex flex-wrap gap-2">
           <Chip
             active={category === "All"}
             onClick={() => {
