@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, Leaf, X } from "lucide-react";
+import { Search, Leaf, X, ChevronDown } from "lucide-react";
 import {
   menuItems,
   getCategories,
