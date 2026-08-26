@@ -104,7 +104,78 @@ export function MenuBrowser() {
           )}
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        {/* Mobile: compact collapsible category picker */}
+        <div className="mt-2 sm:hidden">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            className="flex w-full items-center justify-between rounded-full border border-border bg-card px-4 py-2.5 text-sm"
+            aria-expanded={filtersOpen}
+          >
+            <span className="truncate">
+              <span className="text-muted-foreground">Category · </span>
+              {category}
+              {subcategory !== "All" ? ` · ${subcategory}` : ""}
+            </span>
+            <ChevronDown
+              className={
+                "size-4 shrink-0 transition-transform " +
+                (filtersOpen ? "rotate-180" : "")
+              }
+            />
+          </button>
+
+          {filtersOpen && (
+            <div className="mt-2 max-h-[45vh] overflow-y-auto rounded-2xl border border-border bg-card p-2">
+              <div className="grid grid-cols-2 gap-1.5">
+                {["All", ...categories].map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      setCategory(c);
+                      setSubcategory("All");
+                      setFiltersOpen(false);
+                    }}
+                    className={
+                      "truncate rounded-lg px-3 py-2 text-left text-sm transition-colors " +
+                      (category === c
+                        ? "bg-primary text-primary-foreground"
+                        : "text-foreground/80 hover:bg-accent")
+                    }
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+              {subcategories.length > 0 && (
+                <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-border/60 pt-2">
+                  {["All", ...subcategories].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => {
+                        setSubcategory(s);
+                        setFiltersOpen(false);
+                      }}
+                      className={
+                        "truncate rounded-lg px-3 py-2 text-left text-sm transition-colors " +
+                        (subcategory === s
+                          ? "bg-secondary text-secondary-foreground"
+                          : "text-muted-foreground hover:bg-accent")
+                      }
+                    >
+                      {s === "All" ? `All ${category}` : s}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Desktop / tablet: full chip grid */}
+        <div className="mt-3 hidden flex-wrap gap-2 sm:flex">
           <Chip
             active={category === "All"}
             onClick={() => {
@@ -129,7 +200,7 @@ export function MenuBrowser() {
         </div>
 
         {subcategories.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-2 border-t border-border/60 pt-2">
+          <div className="mt-2 hidden flex-wrap gap-2 border-t border-border/60 pt-2 sm:flex">
             <Chip active={subcategory === "All"} onClick={() => setSubcategory("All")}>
               All {category}
             </Chip>
@@ -141,6 +212,7 @@ export function MenuBrowser() {
           </div>
         )}
       </div>
+
 
       <p className="mt-4 text-sm text-muted-foreground">
         {results.length} {results.length === 1 ? "dish" : "dishes"}
