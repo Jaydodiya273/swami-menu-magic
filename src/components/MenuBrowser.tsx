@@ -48,6 +48,7 @@ export function MenuBrowser() {
   const [category, setCategory] = useState<string>("All");
   const [subcategory, setSubcategory] = useState<string>("All");
   const [selected, setSelected] = useState<MenuItem | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const categories = useMemo(() => getCategories(menuItems), []);
   const subcategories = useMemo(
