@@ -17,13 +17,13 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/25 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 lg:px-8">
         <Link to="/" className="flex flex-col leading-tight" onClick={() => setOpen(false)}>
-          <span className="font-display text-lg tracking-wide text-primary sm:text-xl">
+          <span className="font-display text-xl leading-none text-primary sm:text-2xl">
             {hotel.name}
           </span>
-          <span className="text-[11px] uppercase tracking-[0.22em] text-gold">
+          <span className="mt-1 text-[9px] uppercase tracking-[0.32em] text-gold">
             Shirdi · Est. {hotel.established}
           </span>
         </Link>
@@ -33,14 +33,14 @@ export function SiteHeader() {
             <Link
               key={l.to}
               to={l.to}
-              className="rounded-md px-3 py-2 text-sm text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
+              className="nav-link px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-foreground/70 transition-colors hover:text-primary"
               activeProps={{ className: "text-primary font-semibold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
               {l.label}
             </Link>
           ))}
-          <Button asChild size="sm" className="ml-2">
+          <Button asChild size="sm" className="ml-2 uppercase tracking-[0.12em]">
             <a href={telUrl}>
               <Phone className="size-4" /> Call
             </a>
@@ -51,20 +51,20 @@ export function SiteHeader() {
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
-          className="rounded-md border border-border p-2 text-foreground lg:hidden"
+          className="rounded-full border border-primary/30 p-2.5 text-primary lg:hidden"
         >
           {open ? <X className="size-5" /> : <MenuIcon className="size-5" />}
         </button>
       </div>
 
       {open && (
-        <nav className="border-t border-border bg-card px-4 py-2 lg:hidden">
+        <nav className="border-t border-border bg-background px-5 py-3 lg:hidden">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
               onClick={() => setOpen(false)}
-              className="block rounded-md px-2 py-3 text-sm text-foreground/85"
+              className="block border-b border-border/60 px-1 py-3 text-sm uppercase tracking-[0.12em] text-foreground/85"
               activeProps={{ className: "text-primary font-semibold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
