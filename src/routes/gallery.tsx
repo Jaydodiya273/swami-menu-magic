@@ -17,6 +17,8 @@ export const Route = createFileRoute("/gallery")({
         property: "og:description",
         content: "Restaurant, reception and food photos.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: GalleryPage,
