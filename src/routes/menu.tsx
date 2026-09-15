@@ -28,22 +28,20 @@ export const Route = createFileRoute("/menu")({
 
 function MenuPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-gold">
+    <div>
+      <section className="bg-primary px-5 py-16 text-center text-primary-foreground sm:py-20">
+        <p className="editorial-kicker">
           {hotel.name} · Since {hotel.established}
         </p>
-        <h1 className="mt-2 font-display text-3xl text-primary sm:text-4xl">
-          Our Menu
+        <h1 className="mt-4 font-display text-5xl sm:text-7xl">
+          The Menu
         </h1>
         <div className="gold-rule mx-auto my-3" />
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-primary-foreground/70">
           Pure vegetarian kitchen · {menuItems.length} dishes · Prices in ₹
         </p>
-      </div>
-
-
-      <div className="mt-6">
+      </section>
+      <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
         <MenuBrowser />
       </div>
     </div>
