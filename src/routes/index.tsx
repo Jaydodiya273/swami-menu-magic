@@ -75,7 +75,12 @@ function Home() {
                   <MapPin className="size-4" /> Find Us
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-background/80 bg-transparent text-background hover:bg-background/10 hover:text-background"
+              >
                 <a href={telUrl}>
                   <Phone className="size-4" /> Call
                 </a>
