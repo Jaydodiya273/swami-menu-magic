@@ -4,15 +4,15 @@ import { hotel, telUrl, whatsappUrl } from "@/data/hotel";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-gold/25 bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-8">
+    <footer className="mt-20 border-t border-gold/25 bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-2 lg:grid-cols-3">
         <div>
-          <h3 className="font-display text-3xl text-gold">{hotel.name}</h3>
-          <p className="mt-2 text-[9px] uppercase tracking-[0.3em] text-primary-foreground/70">
+          <h3 className="font-display text-2xl text-gold">{hotel.name}</h3>
+          <p className="mt-1 text-xs uppercase tracking-[0.25em] text-primary-foreground/70">
             Est. {hotel.established} · Shirdi
           </p>
           <div className="gold-rule my-4" />
-          <p className="max-w-sm font-display text-xl leading-relaxed text-primary-foreground/85">{hotel.tagline}</p>
+          <p className="text-sm text-primary-foreground/80">{hotel.tagline}</p>
           <p className="mt-4 text-xs text-primary-foreground/70">
             A kitchen of {hotel.trust} —{" "}
             <a
@@ -27,7 +27,7 @@ export function SiteFooter() {
         </div>
 
         <div className="space-y-2 text-sm">
-          <h4 className="mb-5 text-[10px] uppercase tracking-[0.24em] text-gold">Contact</h4>
+          <h4 className="font-display text-lg text-gold">Contact</h4>
           <a className="flex items-center gap-2 hover:text-gold" href={telUrl}>
             <Phone className="size-4" /> {hotel.phone}
           </a>
@@ -49,8 +49,8 @@ export function SiteFooter() {
         </div>
 
         <div className="space-y-2 text-sm">
-          <h4 className="mb-5 text-[10px] uppercase tracking-[0.24em] text-gold">Explore</h4>
-          <div className="flex flex-col gap-3">
+          <h4 className="font-display text-lg text-gold">Explore</h4>
+          <div className="flex flex-col gap-1">
             <Link to="/menu" className="hover:text-gold">Digital Menu</Link>
             <Link to="/about" className="hover:text-gold">Our Story</Link>
             <Link to="/gallery" className="hover:text-gold">Gallery</Link>
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="border-t border-primary-foreground/15 px-4 py-5 pb-20 text-center text-[10px] uppercase tracking-[0.14em] text-primary-foreground/60 sm:pb-5">
+      <div className="border-t border-primary-foreground/15 px-4 py-4 pb-20 text-center text-xs text-primary-foreground/70 sm:pb-4">
         © {new Date().getFullYear()} {hotel.name}, Pimpalwadi Road, Shirdi.
       </div>
     </footer>

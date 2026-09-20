@@ -1,33 +1,135 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import reception from "@/assets/reception.jpg";
-import thali from "@/assets/food-thali.jpg";
-import coffee from "@/assets/food-coffee.jpg";
-import { Reveal } from "@/components/Reveal";
 import { hotel, heritageStats } from "@/data/hotel";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [
-    { title: "Our Story Since 1940 — Hotel Swami Madras" },
-    { name: "description", content: "Discover Hotel Swami Madras, Shirdi's oldest Madras kitchen, its pure vegetarian heritage and Annadhan seva." },
-    { property: "og:title", content: "Our Story Since 1940 — Hotel Swami Madras" },
-    { property: "og:description", content: "Eighty-five years of pure vegetarian South Indian cooking in Shirdi." },
-    { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" },
-  ]}), component: About,
+  head: () => ({
+    meta: [
+      { title: "Our Story Since 1940 — Hotel Swami Madras, Shirdi" },
+      {
+        name: "description",
+        content:
+          "The story of Hotel Swami Madras: Shirdi's oldest Madras kitchen since 1940, its pure vegetarian food heritage and the Annadhan seva of Shri Sai Bhagavathi Pratishthan.",
+      },
+      { property: "og:title", content: "Our Story Since 1940 — Hotel Swami Madras" },
+      {
+        property: "og:description",
+        content:
+          "Eighty-five years of pure vegetarian South Indian cooking on Pimpalwadi Road, Shirdi.",
+      },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: About,
 });
 
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h2 className="font-display text-2xl text-primary">{title}</h2>
+      <div className="gold-rule my-3" />
+      <div className="space-y-3 text-muted-foreground">{children}</div>
+    </section>
+  );
+}
+
 function About() {
-  return <div>
-    <section className="relative min-h-[68svh] overflow-hidden bg-primary">
-      <img src={reception} alt="Hotel Swami Madras in Shirdi" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-primary/70" />
-      <div className="relative mx-auto flex min-h-[68svh] max-w-7xl items-end px-5 py-16 lg:px-8"><div className="max-w-4xl text-primary-foreground"><p className="editorial-kicker">Our story · Est. {hotel.established}</p><h1 className="mt-4 font-display text-5xl leading-tight sm:text-7xl">The oldest Madras<br /><em className="text-gold">kitchen in Shirdi.</em></h1></div></div>
-    </section>
-    <section className="border-b border-border"><div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-border px-5 py-6 sm:grid-cols-4 lg:px-8">{heritageStats.map((stat) => <div key={stat.label} className="p-3 text-center"><p className="font-display text-3xl text-primary">{stat.value}</p><p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{stat.label}</p></div>)}</div></section>
-    <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
-      <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr]"><Reveal><p className="editorial-kicker">Since 1940</p><h2 className="mt-4 font-display text-4xl leading-tight text-primary sm:text-5xl">A meal travellers<br />could trust.</h2></Reveal><Reveal delay={100} className="space-y-5 text-base leading-8 text-muted-foreground"><p>Hotel Swami Madras opened on Pimpalwadi Road in 1940, when Shirdi was still a village of dust roads and bullock carts. Travellers walking from the railway station needed a hot meal before darshan. This kitchen was built to give them one.</p><p>Three generations later, the address remains the same. The family still tastes the sambar before the first plate leaves the kitchen, and every guest is welcomed with the same simple belief: good food is an act of service.</p></Reveal></div>
-      <Reveal className="mt-20 grid items-end gap-5 sm:grid-cols-[1.3fr_.7fr]"><img src={thali} alt="Pure vegetarian South Indian thali" loading="lazy" className="aspect-[4/3] h-full w-full object-cover" /><img src={coffee} alt="Traditional filter coffee" loading="lazy" className="aspect-[3/4] h-full w-full object-cover" /></Reveal>
-    </section>
-    <section className="bg-primary py-24 text-primary-foreground"><div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:px-8"><Reveal><p className="editorial-kicker">Our food heritage</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">The old Madras way.<br /><em>Never rushed.</em></h2></Reveal><Reveal delay={100} className="space-y-5 leading-8 text-primary-foreground/75"><p>Rice and urad dal are soaked and stone-ground into batter that rests overnight. Chutneys are made fresh each morning, sambar begins with masala roasted in-house, and filter coffee decoction drips slowly.</p><p>The menu has grown to more than 260 dishes—from dosas and tiffin to Punjabi, paneer, tandoor and Chinese favourites—while remaining one hundred percent pure vegetarian.</p></Reveal></div></section>
-    <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8"><Reveal className="mx-auto max-w-3xl text-center"><p className="editorial-kicker">Annadhan seva</p><h2 className="mt-4 font-display text-4xl text-primary sm:text-5xl">A meal that serves more.</h2><p className="mt-6 leading-8 text-muted-foreground">Hotel Swami Madras is part of {hotel.trust}, helping serve food to around 2,500 people on an average day. Every meal here supports a longer tradition of nourishment and service.</p><a href={hotel.trustUrl} target="_blank" rel="noreferrer" className="editorial-link mt-8 text-primary">Visit saibhagvati.org</a></Reveal></section>
-  </div>;
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12">
+      <span className="est-seal">Est. {hotel.established}</span>
+      <h1 className="mt-5 font-display text-4xl text-primary">
+        The oldest Madras kitchen in Shirdi
+      </h1>
+      <div className="gold-rule my-4" />
+      <img
+        src={reception}
+        alt="Hotel Swami Madras on Pimpalwadi Road, Shirdi"
+        loading="lazy"
+        width={1200}
+        height={800}
+        className="mt-6 w-full rounded-2xl object-cover"
+      />
+
+      <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {heritageStats.map((s) => (
+          <div key={s.label} className="surface-card rounded-xl p-4 text-center">
+            <p className="font-display text-2xl text-gold">{s.value}</p>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              {s.label}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <Section title="Since 1940">
+        <p>
+          Hotel Swami Madras opened its doors on Pimpalwadi Road in 1940, when
+          Shirdi was still a small village of dust roads and bullock carts and
+          the queue for darshan was short enough to see the end of. Travellers
+          who had walked from the railway station needed one thing before the
+          temple: a hot meal they could trust. That is what this kitchen was
+          built to give them, and it has been giving it every single day since.
+        </p>
+        <p>
+          Three generations later the address has not changed, the vessels are
+          the same copper-bottomed ones, and the family still tastes the sambar
+          before the first plate leaves the kitchen. [Editable placeholder — add
+          the family names and dates you would like recorded here.]
+        </p>
+      </Section>
+
+      <Section title="Our South Indian food heritage">
+        <p>
+          Everything begins the night before. Rice and urad dal are soaked and
+          stone-ground into a batter that rests overnight, which is why the
+          dosas crisp the way they do and the idlis come out light. Chutneys are
+          pounded fresh each morning, sambar is built on a masala roasted in
+          house, and the filter coffee decoction drips slowly the old Madras way
+          — never rushed, never reheated.
+        </p>
+        <p>
+          Over eighty-five years the menu has grown from a handful of tiffin
+          items to more than 260 dishes: forty-plus dosas, Punjabi and paneer
+          gravies, tandoor breads from a coal bhatti, Chinese, and full thalis
+          at lunch and dinner. The kitchen has always been, and will always be,
+          one hundred percent pure vegetarian.
+        </p>
+      </Section>
+
+      <Section title="Annadhan seva">
+        <p>
+          Hotel Swami Madras is part of {hotel.trust}, a trust with a long
+          legacy of annadhan. On an average day we help serve food to around
+          2,500 people. In Kali Yuga, annadan is prescribed as a sadhana — a
+          means of accomplishment in life — and we are grateful to every guest
+          whose meal here supports it. You can read more, see pictures and
+          donate at{" "}
+          <a
+            className="text-primary underline decoration-gold underline-offset-4"
+            href={hotel.trustUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            saibhagvati.org
+          </a>
+          .
+        </p>
+      </Section>
+
+      <Section title="Hospitality">
+        <p>
+          Family tables, quick service for pilgrims heading to darshan, and
+          staff who will happily tell you what to order if it is your first
+          time. [Editable placeholder — add seating capacity, group and function
+          catering, and any assistance you offer visiting devotees.]
+        </p>
+      </Section>
+
+      <p className="mt-10 text-xs text-muted-foreground">
+        Note: the photographs on this website are placeholders and can be
+        replaced with the hotel's own pictures.
+      </p>
+    </div>
+  );
 }

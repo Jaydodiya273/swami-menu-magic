@@ -1,33 +1,103 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone, MessageCircle, Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
-import reception from "@/assets/reception.jpg";
+import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 import { hotel, telUrl, whatsappUrl, mapDirectionsUrl } from "@/data/hotel";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [
-    { title: "Contact Hotel Swami Madras, Shirdi" },
-    { name: "description", content: "Call, WhatsApp, or find Hotel Swami Madras on Pimpalwadi Road in Shirdi." },
-    { property: "og:title", content: "Contact Hotel Swami Madras, Shirdi" },
-    { property: "og:description", content: "Phone, WhatsApp, address and opening hours for Hotel Swami Madras." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ]}), component: ContactPage,
+  head: () => ({
+    meta: [
+      { title: "Contact — Hotel Swami Madras, Shirdi" },
+      {
+        name: "description",
+        content:
+          "Contact Hotel Swami Madras, Shirdi by phone, WhatsApp or email. Address and opening hours.",
+      },
+      { property: "og:title", content: "Contact Hotel Swami Madras, Shirdi" },
+      {
+        property: "og:description",
+        content: "Phone, WhatsApp, email, address and opening hours.",
+      },
+    ],
+  }),
+  component: ContactPage,
 });
 
 function ContactPage() {
-  const whatsapp = whatsappUrl(`Hello ${hotel.name}, I have an enquiry.`);
-  return <div>
-    <section className="grid min-h-[62svh] bg-primary lg:grid-cols-2">
-      <div className="flex items-end px-5 py-16 text-primary-foreground sm:px-12 lg:px-20"><div><p className="editorial-kicker">Come say hello</p><h1 className="mt-4 font-display text-5xl leading-tight sm:text-7xl">We saved you<br /><em className="text-gold">a seat.</em></h1><p className="mt-6 max-w-md leading-7 text-primary-foreground/70">Call ahead, send us a message, or simply walk in on Pimpalwadi Road.</p></div></div>
-      <img src={reception} alt="Hotel Swami Madras reception" className="h-full min-h-[340px] w-full object-cover" />
-    </section>
-    <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
-      <div className="grid gap-12 lg:grid-cols-3">
-        <Reveal><Phone className="size-5 text-gold" /><h2 className="mt-5 font-display text-2xl text-primary">Reach us</h2><div className="mt-5 space-y-4 text-sm"><a href={telUrl} className="flex items-center justify-between border-b border-border pb-3 hover:text-primary"><span>{hotel.phone}</span><ArrowUpRight className="size-4" /></a><a href={whatsapp} target="_blank" rel="noreferrer" className="flex items-center justify-between border-b border-border pb-3 hover:text-primary"><span>WhatsApp us</span><MessageCircle className="size-4" /></a><a href={`mailto:${hotel.email}`} className="flex items-center justify-between border-b border-border pb-3 hover:text-primary"><span>{hotel.email}</span><Mail className="size-4" /></a></div></Reveal>
-        <Reveal delay={100}><MapPin className="size-5 text-gold" /><h2 className="mt-5 font-display text-2xl text-primary">Find us</h2><address className="mt-5 not-italic leading-7 text-muted-foreground">{hotel.addressLines.map((line) => <span key={line} className="block">{line}</span>)}</address><Button asChild variant="outline" className="mt-6"><a href={mapDirectionsUrl} target="_blank" rel="noreferrer">Get directions</a></Button></Reveal>
-        <Reveal delay={200}><Clock className="size-5 text-gold" /><h2 className="mt-5 font-display text-2xl text-primary">Opening hours</h2><dl className="mt-5 divide-y divide-border">{hotel.hours.map((row) => <div key={row.label} className="flex justify-between gap-4 py-3 text-sm"><dt>{row.label}</dt><dd className="text-muted-foreground">{row.value}</dd></div>)}</dl></Reveal>
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12">
+      <h1 className="text-4xl text-primary">Contact Us</h1>
+      <div className="gold-rule my-4" />
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="surface-card rounded-2xl p-6">
+          <h2 className="text-xl text-primary">Reach us</h2>
+          <div className="mt-4 space-y-3 text-sm">
+            <a href={telUrl} className="flex items-center gap-3 hover:text-primary">
+              <Phone className="size-4" /> {hotel.phone}
+            </a>
+            <a
+              href={whatsappUrl(`Hello ${hotel.name}, I have an enquiry.`)}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 hover:text-primary"
+            >
+              <MessageCircle className="size-4" /> WhatsApp us
+            </a>
+            <a href={`mailto:${hotel.email}`} className="flex items-center gap-3 hover:text-primary">
+              <Mail className="size-4" /> {hotel.email}
+            </a>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild>
+              <a href={telUrl}>
+                <Phone className="size-4" /> Call now
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href={whatsappUrl(`Hello ${hotel.name}, I have an enquiry.`)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle className="size-4" /> WhatsApp
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        <div className="surface-card rounded-2xl p-6">
+          <h2 className="text-xl text-primary">Address</h2>
+          <address className="mt-3 flex gap-3 not-italic text-sm text-muted-foreground">
+            <MapPin className="mt-0.5 size-4 shrink-0" />
+            <span>
+              {hotel.addressLines.map((l) => (
+                <span key={l} className="block">
+                  {l}
+                </span>
+              ))}
+            </span>
+          </address>
+          <Button asChild variant="outline" className="mt-4">
+            <a href={mapDirectionsUrl} target="_blank" rel="noreferrer">
+              Get Directions
+            </a>
+          </Button>
+        </div>
+
+        <div className="surface-card rounded-2xl p-6 sm:col-span-2">
+          <h2 className="flex items-center gap-2 text-xl text-primary">
+            <Clock className="size-5" /> Opening Hours
+          </h2>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            {hotel.hours.map((h) => (
+              <div key={h.label}>
+                <dt className="text-sm font-semibold">{h.label}</dt>
+                <dd className="text-sm text-muted-foreground">{h.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-    </section>
-  </div>;
+    </div>
+  );
 }
