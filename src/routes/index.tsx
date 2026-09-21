@@ -61,8 +61,8 @@ function Home() {
             </h1>
             <div className="gold-rule my-5 w-24" />
             <p className="max-w-xl text-base text-background/90 sm:text-lg">
-              Eighty-five years on Pimpalwadi Road. Stone-ground batter, copper
-              vessels, pure vegetarian — the way it has been since 1940.
+              Eighty-five years on Pimpalwadi Road. Freshly ground batters,
+              wood-fired tempering, pure vegetarian — the way it has been since 1940.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
