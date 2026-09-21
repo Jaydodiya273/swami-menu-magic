@@ -122,9 +122,9 @@ function Home() {
             src={thali}
             alt="South Indian thali served at Hotel Swami Madras"
             loading="lazy"
-            width={900}
-            height={700}
-            className="rounded-2xl object-cover shadow-[var(--shadow-lift)]"
+            width={450}
+            height={350}
+            className="mx-auto w-full max-w-md rounded-2xl object-cover shadow-[var(--shadow-lift)] lg:max-w-sm"
           />
         </div>
       </section>
