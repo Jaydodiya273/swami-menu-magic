@@ -44,7 +44,7 @@ function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden">
         <img
-          src={heroImg}
+          src={dining.url}
           alt="Hotel Swami Madras dining hall in Shirdi"
           width={1920}
           height={1280}
@@ -119,8 +119,8 @@ function Home() {
             </Button>
           </div>
           <img
-            src={thali}
-            alt="South Indian thali served at Hotel Swami Madras"
+            src={dishPhotos["south-indian-idli-sambar"]}
+            alt="Fresh idli and sambar served at Hotel Swami Madras"
             loading="lazy"
             width={450}
             height={350}
