@@ -6,6 +6,9 @@ import dining from "@/assets/swami-madras-dining.png.asset.json";
 import storefront from "@/assets/swami-madras-storefront.png.asset.json";
 import { dishImages } from "./dish-images";
 
+/** Real dish photo by menu id (photos uploaded by the hotel). */
+const real = (id: string): string => dishImages[id] ?? "";
+
 export type GalleryItem = {
   src: string;
   alt: string;
