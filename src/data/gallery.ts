@@ -27,22 +27,22 @@ export const galleryItems: GalleryItem[] = [
     group: "Reception",
   },
   {
-    src: dishImages["south-indian-idli-sambar"],
+    src: real("south-indian-idli-sambar"),
     alt: "Soft idli with sambar at Hotel Swami Madras",
     group: "Food",
   },
   {
-    src: dishImages["dosa-butter-masala-dosa"],
+    src: real("dosa-butter-masala-dosa"),
     alt: "Crisp butter masala dosa with chutney",
     group: "Food",
   },
   {
-    src: dishImages["south-indian-double-idli-wada"],
+    src: real("south-indian-double-idli-wada"),
     alt: "Idli and wada combo plate",
     group: "Food",
   },
   {
-    src: dishImages["south-indian-idli-fry"],
+    src: real("south-indian-idli-fry"),
     alt: "Idli fry at Hotel Swami Madras",
     group: "Food",
   },
