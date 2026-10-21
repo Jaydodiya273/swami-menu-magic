@@ -367,10 +367,10 @@ export function formatPrice(price: number) {
 
 /** Dishes highlighted as signature picks on the home page. */
 export const signatureDishIds = [
-  "thali-south-indian-thali",
-  "dosa-mysore-masala-dosa",
-  "special-vegetables-spl-swami-madras-veg",
   "south-indian-idli-sambar",
-  "paneer-paneer-butter-masala",
-  "dosa-paper-ghee-masala-dosa",
+  "dosa-ghee-masala-dosa",
+  "dosa-butter-masala-dosa",
+  "dosa-cheese-butter-masala-dosa",
+  "south-indian-double-idli-wada",
+  "south-indian-idli-fry",
 ];

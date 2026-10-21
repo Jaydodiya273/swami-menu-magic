@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, UtensilsCrossed, MapPin } from "lucide-react";
 import dining from "@/assets/swami-madras-dining.png.asset.json";
-import dishPhotos from "@/data/dish-images.generated.json";
+import { dishImages } from "@/data/dish-images";
 import { Button } from "@/components/ui/button";
 import {
   hotel,
@@ -119,7 +119,7 @@ function Home() {
             </Button>
           </div>
           <img
-            src={dishPhotos["south-indian-idli-sambar"]}
+            src={dishImages["south-indian-idli-sambar"]}
             alt="Fresh idli and sambar served at Hotel Swami Madras"
             loading="lazy"
             width={450}
