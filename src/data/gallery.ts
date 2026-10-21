@@ -8,6 +8,9 @@ import generatedDishes from "./dish-images.generated.json";
 
 const dishes = generatedDishes as Record<string, string>;
 
+/** Generated dish photo by menu id; safe fallback if an id is ever missing. */
+const dish = (id: string): string => dishes[id] ?? dishes["dosa-plain-dosa"] ?? "";
+
 export type GalleryItem = {
   src: string;
   alt: string;
