@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import reception from "@/assets/reception.jpg";
+import storefront from "@/assets/swami-madras-storefront.png.asset.json";
 import { hotel, heritageStats } from "@/data/hotel";
 
 export const Route = createFileRoute("/about")({
@@ -43,7 +43,7 @@ function About() {
       </h1>
       <div className="gold-rule my-4" />
       <img
-        src={reception}
+        src={storefront.url}
         alt="Hotel Swami Madras on Pimpalwadi Road, Shirdi"
         loading="lazy"
         width={1200}
@@ -126,10 +126,6 @@ function About() {
         </p>
       </Section>
 
-      <p className="mt-10 text-xs text-muted-foreground">
-        Note: the photographs on this website are placeholders and can be
-        replaced with the hotel's own pictures.
-      </p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, UtensilsCrossed, MapPin } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
-import thali from "@/assets/food-thali.jpg";
+import dining from "@/assets/swami-madras-dining.png.asset.json";
+import dishPhotos from "@/data/dish-images.generated.json";
 import { Button } from "@/components/ui/button";
 import {
   hotel,
@@ -44,7 +44,7 @@ function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden">
         <img
-          src={heroImg}
+          src={dining.url}
           alt="Hotel Swami Madras dining hall in Shirdi"
           width={1920}
           height={1280}
@@ -119,8 +119,8 @@ function Home() {
             </Button>
           </div>
           <img
-            src={thali}
-            alt="South Indian thali served at Hotel Swami Madras"
+            src={dishPhotos["south-indian-idli-sambar"]}
+            alt="Fresh idli and sambar served at Hotel Swami Madras"
             loading="lazy"
             width={450}
             height={350}

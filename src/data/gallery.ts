@@ -1,13 +1,15 @@
 /**
- * GALLERY — add or replace photos here.
- * Replace the files in src/assets/ with the hotel's own photographs.
+ * GALLERY — real hotel photographs plus dish photos from the menu.
+ * Replace or add more of the hotel's own photographs here.
  */
-import hero from "@/assets/hero.jpg";
-import reception from "@/assets/reception.jpg";
-import dosa from "@/assets/food-dosa.jpg";
-import idli from "@/assets/food-idli.jpg";
-import thali from "@/assets/food-thali.jpg";
-import coffee from "@/assets/food-coffee.jpg";
+import dining from "@/assets/swami-madras-dining.png.asset.json";
+import storefront from "@/assets/swami-madras-storefront.png.asset.json";
+import generatedDishes from "./dish-images.generated.json";
+
+const dishes = generatedDishes as Record<string, string>;
+
+/** Generated dish photo by menu id; safe fallback if an id is ever missing. */
+const dish = (id: string): string => dishes[id] ?? dishes["dosa-plain-dosa"] ?? "";
 
 export type GalleryItem = {
   src: string;
@@ -16,10 +18,34 @@ export type GalleryItem = {
 };
 
 export const galleryItems: GalleryItem[] = [
-  { src: hero, alt: "Dining hall at Hotel Swami Madras, Shirdi", group: "Restaurant" },
-  { src: reception, alt: "Entrance and counter at Hotel Swami Madras", group: "Reception" },
-  { src: thali, alt: "South Indian thali served on a banana leaf", group: "Food" },
-  { src: dosa, alt: "Crisp dosa with chutney and sambar", group: "Food" },
-  { src: idli, alt: "Soft idli with sambar", group: "Food" },
-  { src: coffee, alt: "South Indian filter coffee", group: "Food" },
+  {
+    src: dining.url,
+    alt: "Entrance and dining hall of Hotel Swami Madras, Shirdi",
+    group: "Restaurant",
+  },
+  {
+    src: storefront.url,
+    alt: "Hotel Swami Madras storefront on Pimpalwadi Road, Shirdi",
+    group: "Reception",
+  },
+  {
+    src: dish("south-indian-idli-sambar"),
+    alt: "Soft idli with sambar at Hotel Swami Madras",
+    group: "Food",
+  },
+  {
+    src: dish("dosa-masala-dosa"),
+    alt: "Crisp masala dosa with chutney and sambar",
+    group: "Food",
+  },
+  {
+    src: dish("south-indian-medu-wada"),
+    alt: "Medu wada with sambar and chutney",
+    group: "Food",
+  },
+  {
+    src: dish("south-indian-double-idli-wada"),
+    alt: "Idli and wada combo plate",
+    group: "Food",
+  },
 ];
