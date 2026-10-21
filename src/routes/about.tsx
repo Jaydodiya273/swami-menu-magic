@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import reception from "@/assets/reception.jpg";
+import storefront from "@/assets/swami-madras-storefront.png.asset.json";
 import { hotel, heritageStats } from "@/data/hotel";
 
 export const Route = createFileRoute("/about")({

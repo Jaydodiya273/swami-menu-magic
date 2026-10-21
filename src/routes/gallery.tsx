@@ -35,7 +35,7 @@ function GalleryPage() {
       <h1 className="text-4xl text-primary">Gallery</h1>
       <div className="gold-rule my-4" />
       <p className="text-sm text-muted-foreground">
-        These are placeholder images and not actual photographs of the hotel.
+        Real photographs of Hotel Swami Madras on Pimpalwadi Road.
       </p>
 
       <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto">

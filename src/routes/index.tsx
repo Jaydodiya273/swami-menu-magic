@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, UtensilsCrossed, MapPin } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
-import thali from "@/assets/food-thali.jpg";
+import dining from "@/assets/swami-madras-dining.png.asset.json";
+import dishPhotos from "@/data/dish-images.generated.json";
 import { Button } from "@/components/ui/button";
 import {
   hotel,
