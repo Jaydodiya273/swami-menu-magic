@@ -119,7 +119,7 @@ function Home() {
             </Button>
           </div>
           <img
-            src={dishPhotos["south-indian-idli-sambar"]}
+            src={dishImages["south-indian-idli-sambar"]}
             alt="Fresh idli and sambar served at Hotel Swami Madras"
             loading="lazy"
             width={450}
