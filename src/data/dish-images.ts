@@ -1,19 +1,23 @@
+
 /**
  * DISH PHOTOS
  * -----------
- * `dishImages` maps a dish `id` (from src/data/menu.ts) to its own photo.
- * Generated dish photos live in src/data/dish-images.generated.json.
- *
- * To change a photo: add or replace the URL for that dish id in
- * dish-images.generated.json (or add an entry to `manualDishImages` below).
- * If a dish id has no photo yet, the category photo below is used.
+ * Image priority:
+ * 1. Manual image overrides
+ * 2. Local dish image mappings
+ * 3. Generated dish image mappings
+ * 4. Category fallback images
  */
+
 import dosa from "@/assets/food-dosa.jpg";
 import idli from "@/assets/food-idli.jpg";
 import thali from "@/assets/food-thali.jpg";
 import coffee from "@/assets/food-coffee.jpg";
-import generated from "./dish-images.generated.json";
 
+import generated from "./dish-images.generated.json";
+import local from "./dish-images.local.json";
+
+// Existing manually selected real dish photos
 import realButterMasalaDosa from "@/assets/dosa-butter-masala-dosa.jpg.asset.json";
 import realCheeseButterMasalaDosa from "@/assets/dosa-cheese-butter-masala-dosa.jpg.asset.json";
 import realCheesePlainDosa from "@/assets/dosa-cheese-plain-dosa.jpg.asset.json";
@@ -24,7 +28,7 @@ import realDoubleIdliWada from "@/assets/south-indian-double-idli-wada.jpg.asset
 import realIdliFry from "@/assets/south-indian-idli-fry.jpg.asset.json";
 import realIdliSambar from "@/assets/south-indian-idli-sambar.jpg.asset.json";
 
-/** Add your own overrides here — these win over the generated photos. */
+/** Manual images always have the highest priority. */
 export const manualDishImages: Record<string, string> = {
   "dosa-butter-masala-dosa": realButterMasalaDosa.url,
   "dosa-cheese-butter-masala-dosa": realCheeseButterMasalaDosa.url,
@@ -37,11 +41,14 @@ export const manualDishImages: Record<string, string> = {
   "south-indian-idli-sambar": realIdliSambar.url,
 };
 
+/** Combined image mappings. */
 export const dishImages: Record<string, string> = {
   ...(generated as Record<string, string>),
+  ...(local as Record<string, string>),
   ...manualDishImages,
 };
 
+/** Used when an individual dish photo is unavailable. */
 export const categoryFallbackImages: Record<string, string> = {
   "South Indian": idli,
   Dosa: dosa,

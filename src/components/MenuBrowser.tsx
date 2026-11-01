@@ -5,9 +5,9 @@ import {
   getCategories,
   getSubcategories,
   formatPrice,
-  imageFor,
   type MenuItem,
 } from "@/data/menu";
+import { repairedImageFor } from "@/data/dish-photo-overrides";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -237,7 +237,7 @@ export function MenuBrowser() {
                 className="surface-card flex cursor-pointer items-center gap-3 overflow-hidden rounded-xl p-2 sm:flex-col sm:items-stretch sm:p-0"
               >
                 <img
-                  src={imageFor(item)}
+                  src={repairedImageFor(item)}
                   alt={item.name}
                   loading="lazy"
                   width={900}
@@ -293,7 +293,7 @@ export function MenuBrowser() {
           {selected && (
             <>
               <img
-                src={imageFor(selected)}
+                src={repairedImageFor(selected)}
                 alt={selected.name}
                 loading="lazy"
                 width={900}

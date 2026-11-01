@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import storefront from "@/assets/swami-madras-storefront.png.asset.json";
 import { hotel, heritageStats } from "@/data/hotel";
 
 export const Route = createFileRoute("/about")({
@@ -9,7 +8,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "The story of Hotel Swami Madras: Shirdi's oldest Madras kitchen since 1940, its pure vegetarian food heritage and the Annadhan seva of Shri Sai Bhagavathi Pratishthan.",
+          "The story of Hotel Swami Madras: Shirdi's oldest Madras kitchen since 1940, its pure vegetarian food heritage and the Annadan seva of Shri Sai Bhagavathi Pratishthan.",
       },
       { property: "og:title", content: "Our Story Since 1940 — Hotel Swami Madras" },
       {
@@ -43,11 +42,11 @@ function About() {
       </h1>
       <div className="gold-rule my-4" />
       <img
-        src={storefront.url}
+        src="/images/restaurant/hotel-swami-madras-entrance.jpg"
         alt="Hotel Swami Madras on Pimpalwadi Road, Shirdi"
         loading="lazy"
-        width={1200}
-        height={800}
+        width={1000}
+        height={753}
         className="mt-6 w-full rounded-2xl object-cover"
       />
 
@@ -97,10 +96,10 @@ function About() {
         </p>
       </Section>
 
-      <Section title="Annadhan seva">
+      <Section title="Annadan seva">
         <p>
           Hotel Swami Madras is part of {hotel.trust}, a trust with a long
-          legacy of annadhan. On an average day we help serve food to around
+          legacy of annadan. On an average day we help serve food to around
           2,500 people. In Kali Yuga, annadan is prescribed as a sadhana — a
           means of accomplishment in life — and we are grateful to every guest
           whose meal here supports it. You can read more, see pictures and

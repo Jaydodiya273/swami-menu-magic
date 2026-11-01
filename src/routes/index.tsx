@@ -1,7 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, UtensilsCrossed, MapPin } from "lucide-react";
-import dining from "@/assets/swami-madras-dining.png.asset.json";
-import { dishImages } from "@/data/dish-images";
 import { Button } from "@/components/ui/button";
 import {
   hotel,
@@ -10,7 +8,8 @@ import {
   heritageStats,
   telUrl,
 } from "@/data/hotel";
-import { menuItems, signatureDishIds, imageFor, formatPrice } from "@/data/menu";
+import { menuItems, signatureDishIds, formatPrice } from "@/data/menu";
+import { repairedImageFor } from "@/data/dish-photo-overrides";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,17 +41,22 @@ function Home() {
   return (
     <div>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-primary lg:bg-transparent">
+        {/**
+         * Below lg the hero is stacked: the photo keeps its natural 4:3 ratio so
+         * the whole HOTEL SWAMI MADRAS sign stays in frame, and the text sits
+         * underneath it on the dark brown. From lg up it is the full-bleed hero.
+         */}
         <img
-          src={dining.url}
-          alt="Hotel Swami Madras dining hall in Shirdi"
-          width={1920}
-          height={1280}
-          className="ken-burns h-[86vh] min-h-[520px] w-full object-cover"
+          src="/images/restaurant/hotel-swami-madras-entrance.jpg"
+          alt="The entrance of Hotel Swami Madras on Pimpalwadi Road, Shirdi"
+          width={1000}
+          height={753}
+          className="aspect-[4/3] w-full object-cover object-center lg:aspect-auto lg:h-[86vh] lg:min-h-[520px] lg:ken-burns"
         />
-        <div className="absolute inset-0 hero-veil" />
-        <div className="absolute inset-0 flex items-center">
-          <div className="fade-up mx-auto w-full max-w-6xl px-4 text-background">
+        <div className="absolute inset-0 hero-veil hidden lg:block" />
+        <div className="fade-up pt-8 pb-12 text-background lg:absolute lg:inset-0 lg:flex lg:items-center lg:pt-0 lg:pb-0">
+          <div className="mx-auto w-full max-w-6xl px-4">
             <span className="est-seal">Est. {hotel.established}</span>
             <h1 className="mt-5 max-w-3xl font-display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">
               <span className="gold-text">Shirdi's oldest</span>
@@ -119,11 +123,11 @@ function Home() {
             </Button>
           </div>
           <img
-            src={dishImages["south-indian-idli-sambar"]}
-            alt="Fresh idli and sambar served at Hotel Swami Madras"
+            src="/images/restaurant/hotel-swami-madras-storefront.jpg"
+            alt="The Hotel Swami Madras shopfront on Pimpalwadi Road, Shirdi"
             loading="lazy"
-            width={450}
-            height={350}
+            width={300}
+            height={225}
             className="mx-auto w-full max-w-md rounded-2xl object-cover shadow-[var(--shadow-lift)] lg:max-w-sm"
           />
         </div>
@@ -147,7 +151,7 @@ function Home() {
                 className="surface-card group overflow-hidden rounded-2xl"
               >
                 <img
-                  src={imageFor(dish)}
+                  src={repairedImageFor(dish)}
                   alt={dish.name}
                   loading="lazy"
                   width={720}

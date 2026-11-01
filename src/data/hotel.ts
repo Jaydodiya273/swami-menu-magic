@@ -17,10 +17,10 @@ export const hotel = {
   trustUrl: "https://www.saibhagvati.org",
 
   // --- CONTACT (replace the placeholders with real details) ---
-  phone: "+91 00000 00000", // shown on the website
-  phoneDial: "+910000000000", // used by the Call button (no spaces)
-  whatsapp: "910000000000", // country code + number, digits only
-  email: "info@example.com", // placeholder
+  phone: "+91 97151 01918", // shown on the website
+  phoneDial: "+919715101918", // used by the Call button (no spaces)
+  whatsapp: "919715101918", // country code + number, digits only
+  email: "hotelswamimadras@gmail.com",
 
   // --- ADDRESS ---
   addressLines: [
@@ -63,7 +63,7 @@ export const heritageStats = [
   { value: "1940", label: "Serving Shirdi since" },
   { value: "85+", label: "Years at Pimpalwadi Road" },
   { value: "260+", label: "Dishes on the menu" },
-  { value: "2,500", label: "Fed daily through Annadhan" },
+  { value: "2,500", label: "Fed daily through Annadan" },
 ];
 
 export const highlights = [
@@ -80,7 +80,7 @@ export const highlights = [
     text: "Not a single non-vegetarian dish has ever left this kitchen. Satvik, temple-friendly food for every pilgrim.",
   },
   {
-    title: "Annadhan Seva",
-    text: "Through Shri Sai Bhagavathi Pratishthan we serve annadhan to around 2,500 people on an average day.",
+    title: "Annadan Seva",
+    text: "Through Shri Sai Bhagavathi Pratishthan we serve annadan to around 2,500 people on an average day.",
   },
 ];
